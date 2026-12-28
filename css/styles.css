@@ -3,7 +3,7 @@
   --muted: rgba(255, 255, 255, 0.7);
   --glass: transparent;
   --glass-edge: rgba(255, 255, 255, 0.18);
-  --theme: #b8750c;
+  --theme: #0798c4;
   --safe-t: max(12px, env(safe-area-inset-top, 0px));
   --safe-r: max(16px, env(safe-area-inset-right, 0px));
   --safe-b: max(12px, env(safe-area-inset-bottom, 0px));
@@ -53,26 +53,28 @@ body {
   background-color: var(--theme);
 }
 
-body[data-room="colmado"] { --theme: #b8750c; }
-body[data-room="secador"] { --theme: #ae4e2a; }
-body[data-room="barberia"] { --theme: #c42818; }
-body[data-room="limpieza"] { --theme: #0a7382; }
-body[data-room="galeria"] { --theme: #1f7045; }
-body[data-room="malecon"] { --theme: #0e5f96; }
+body[data-room="colmado"] { --theme: #0798c4; }
+body[data-room="secador"] { --theme: #bf471a; }
+body[data-room="orocovis"] { --theme: #6b4f2a; }
 body[data-room="abuela"],
 body[data-room="tierra"],
 body[data-room="raices"],
 body[data-room="campo"] { --theme: #6b4f2a; }
-body[data-room="colmado"][data-era="hoy"] { --theme: #2a1e06; }
-body[data-room="secador"][data-era="hoy"] { --theme: #12122a; }
-body[data-room="barberia"][data-era="hoy"] { --theme: #8a1e12; }
-body[data-room="limpieza"][data-era="hoy"] { --theme: #1a3a40; }
-body[data-room="galeria"][data-era="hoy"] { --theme: #1e4e5a; }
-body[data-room="malecon"][data-era="hoy"] { --theme: #061e42; }
+body[data-room="barberia"] { --theme: #0553bd; }
+body[data-room="limpieza"] { --theme: #0a7382; }
+body[data-room="galeria"] { --theme: #1f7045; }
+body[data-room="malecon"] { --theme: #0861ae; }
+body[data-room="colmado"][data-era="hoy"] { --theme: #0f295b; }
+body[data-room="secador"][data-era="hoy"] { --theme: #092d4a; }
+body[data-room="orocovis"][data-era="hoy"] { --theme: #24180c; }
 body[data-room="abuela"][data-era="hoy"],
 body[data-room="tierra"][data-era="hoy"],
 body[data-room="raices"][data-era="hoy"],
 body[data-room="campo"][data-era="hoy"] { --theme: #24180c; }
+body[data-room="barberia"][data-era="hoy"] { --theme: #030818; }
+body[data-room="limpieza"][data-era="hoy"] { --theme: #1a3a40; }
+body[data-room="galeria"][data-era="hoy"] { --theme: #1e4e5a; }
+body[data-room="malecon"][data-era="hoy"] { --theme: #0b1b34; }
 
 img {
   display: block;
@@ -123,7 +125,7 @@ a {
    it composites real photo pixels through Liquid Glass. Keep a short
    runway, bleed the plate past the visual viewport, lock scroll there.
    body { overflow: hidden } blocks that path. */
-@media screen and (max-width: 650px) {
+@media screen and (max-width: 650px), screen and (max-height: 500px) and (pointer: coarse) {
   :root {
     --safari-top-bleed: 62px;
     --safari-bottom-bleed: 136px;
@@ -236,8 +238,8 @@ a {
     left: 8px;
     top: 8px;
     bottom: auto;
-    width: 160px;
-    height: 90px;
+    width: 480px;
+    height: 270px;
   }
 
   .dock {
@@ -335,7 +337,7 @@ a {
 }
 
 .hero[data-scene="barberia"] {
-  background-image: url("../assets/barberia.jpg?v=74");
+  background-image: url("../assets/barberia.jpg?v=82");
   background-position: 50% 0%;
 }
 
@@ -350,7 +352,7 @@ a {
 }
 
 .hero[data-scene="malecon"] {
-  background-image: url("../assets/malecon.jpg?v=74");
+  background-image: url("../assets/malecon.jpg?v=81");
   background-position: 50% 0%;
 }
 
@@ -365,7 +367,7 @@ a {
 }
 
 .hero[data-scene="barberia-hoy"] {
-  background-image: url("../assets/barberia-hoy.jpg?v=74");
+  background-image: url("../assets/barberia-hoy.jpg?v=82");
   background-position: 50% 0%;
 }
 
@@ -380,7 +382,7 @@ a {
 }
 
 .hero[data-scene="malecon-hoy"] {
-  background-image: url("../assets/malecon-hoy.jpg?v=74");
+  background-image: url("../assets/malecon-hoy.jpg?v=81");
   background-position: 50% 0%;
 }
 
@@ -414,9 +416,34 @@ a {
   z-index: 0;
 }
 
+html.mac-safari-need-yt #yt-host {
+  opacity: 0.01;
+  pointer-events: auto;
+  z-index: 21;
+}
+
+html.mac-safari-need-yt #yt-host iframe {
+  pointer-events: auto !important;
+}
+
 #yt-host iframe {
-  width: 240px !important;
-  height: 135px !important;
+  width: 480px !important;
+  height: 270px !important;
+}
+
+html[data-lite] .plate-img,
+html[data-lite] #hero-b {
+  display: none !important;
+}
+
+html[data-lite] #yt-host,
+html[data-lite] #yt-host iframe {
+  width: 480px !important;
+  height: 270px !important;
+}
+
+html[data-lite] .wordmark {
+  font-family: Georgia, "Times New Roman", serif;
 }
 
 .clock {
@@ -630,19 +657,24 @@ body[data-era="hoy"] .presence__dot::after {
   font-variation-settings: "opsz" 144, "wght" 500;
 }
 
+/* opsz 120, not the max 144: at 144 Fraunces closes the e's eye so it reads
+   as a c ("sccador", "barbcría", "Malccón"). Same weight, size and tracking;
+   words without an e (campo, colmado) look the same. */
 .wordmark__name {
   font-size: 180px;
   font-weight: 600;
   letter-spacing: -0.03em;
-  font-variation-settings: "opsz" 144, "wght" 600;
+  font-variation-settings: "opsz" 120, "wght" 600;
 }
 
+/* Sized for the rooms currently shipped, not the full six. Centre with a
+   real gap and let it wrap, so the row stays centred as rooms come back. */
 .rooms {
   display: flex;
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   justify-content: center;
   align-items: center;
-  gap: 0;
+  gap: clamp(8px, 1.6vw, 24px);
   margin-top: 18px;
   width: 100%;
   max-width: 46rem;
@@ -676,7 +708,7 @@ body[data-era="hoy"] .presence__dot::after {
   justify-content: center;
   align-items: center;
   gap: 18px;
-  margin-top: 6px;
+  margin-top: 18px;
 }
 
 .eras a {
@@ -704,26 +736,44 @@ body[data-era="hoy"] .eras a.is-on {
   box-shadow: inset 0 -2px 0 #f3d5a0;
 }
 
+.social {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  margin-top: 16px;
+  pointer-events: none;
+}
+
+.social a {
+  pointer-events: auto;
+}
+
 body[data-room="colmado"] .rooms a,
-body[data-room="secador"] .rooms a,
-body[data-room="barberia"] .rooms a,
-body[data-room="limpieza"] .rooms a,
+body[data-room="orocovis"] .rooms a,
 body[data-room="abuela"] .rooms a,
 body[data-room="tierra"] .rooms a,
 body[data-room="raices"] .rooms a,
-body[data-room="campo"] .rooms a {
+body[data-room="campo"] .rooms a,
+body[data-room="secador"] .rooms a,
+body[data-room="barberia"] .rooms a,
+body[data-room="malecon"] .rooms a,
+body[data-room="limpieza"] .rooms a {
   color: rgba(255, 255, 255, 0.78);
   text-shadow: 0 1px 5px rgba(0, 0, 0, 0.65);
 }
 
 body[data-room="colmado"] .eras a,
-body[data-room="secador"] .eras a,
-body[data-room="barberia"] .eras a,
-body[data-room="limpieza"] .eras a,
+body[data-room="orocovis"] .eras a,
 body[data-room="abuela"] .eras a,
 body[data-room="tierra"] .eras a,
 body[data-room="raices"] .eras a,
-body[data-room="campo"] .eras a {
+body[data-room="campo"] .eras a,
+body[data-room="secador"] .eras a,
+body[data-room="barberia"] .eras a,
+body[data-room="malecon"] .eras a,
+body[data-room="limpieza"] .eras a {
   color: rgba(255, 255, 255, 0.72);
   text-shadow: 0 1px 5px rgba(0, 0, 0, 0.65);
 }
@@ -733,43 +783,33 @@ body[data-room="colmado"] .rooms a.is-on,
 body[data-room="secador"] .rooms a:hover,
 body[data-room="secador"] .rooms a.is-on,
 body[data-room="barberia"] .rooms a:hover,
+body[data-room="malecon"] .rooms a:hover,
 body[data-room="barberia"] .rooms a.is-on,
+body[data-room="malecon"] .rooms a.is-on,
 body[data-room="limpieza"] .rooms a:hover,
 body[data-room="limpieza"] .rooms a.is-on,
-body[data-room="abuela"] .rooms a:hover,
-body[data-room="abuela"] .rooms a.is-on,
-body[data-room="tierra"] .rooms a:hover,
-body[data-room="tierra"] .rooms a.is-on,
-body[data-room="raices"] .rooms a:hover,
-body[data-room="raices"] .rooms a.is-on,
-body[data-room="campo"] .rooms a:hover,
-body[data-room="campo"] .rooms a.is-on,
 body[data-room="colmado"] .eras a:hover,
 body[data-room="colmado"] .eras a.is-on,
 body[data-room="secador"] .eras a:hover,
 body[data-room="secador"] .eras a.is-on,
 body[data-room="barberia"] .eras a:hover,
+body[data-room="malecon"] .eras a:hover,
 body[data-room="barberia"] .eras a.is-on,
+body[data-room="malecon"] .eras a.is-on,
 body[data-room="limpieza"] .eras a:hover,
-body[data-room="limpieza"] .eras a.is-on,
-body[data-room="abuela"] .eras a:hover,
-body[data-room="abuela"] .eras a.is-on,
-body[data-room="tierra"] .eras a:hover,
-body[data-room="tierra"] .eras a.is-on,
-body[data-room="raices"] .eras a:hover,
-body[data-room="raices"] .eras a.is-on,
-body[data-room="campo"] .eras a:hover,
-body[data-room="campo"] .eras a.is-on {
+body[data-room="limpieza"] .eras a.is-on {
   color: #fff;
 }
 
 body[data-room="colmado"] .rooms a.is-on,
 body[data-room="secador"] .rooms a.is-on,
 body[data-room="barberia"] .rooms a.is-on,
+body[data-room="malecon"] .rooms a.is-on,
 body[data-room="limpieza"] .rooms a.is-on,
 body[data-room="colmado"] .eras a.is-on,
 body[data-room="secador"] .eras a.is-on,
 body[data-room="barberia"] .eras a.is-on,
+body[data-room="malecon"] .eras a.is-on,
 body[data-room="limpieza"] .eras a.is-on {
   font-weight: 600;
   color: #fff;
@@ -779,6 +819,7 @@ body[data-room="limpieza"] .eras a.is-on {
 body[data-era="hoy"][data-room="colmado"] .eras a.is-on,
 body[data-era="hoy"][data-room="secador"] .eras a.is-on,
 body[data-era="hoy"][data-room="barberia"] .eras a.is-on,
+body[data-era="hoy"][data-room="malecon"] .eras a.is-on,
 body[data-era="hoy"][data-room="limpieza"] .eras a.is-on {
   color: #f6e2b8;
 }
@@ -798,7 +839,7 @@ body[data-era="hoy"][data-room="limpieza"] .eras a.is-on {
 .player {
   position: relative;
   isolation: isolate;
-  overflow: hidden;
+  overflow: visible;
   display: flex;
   flex-wrap: nowrap;
   align-items: center;
@@ -983,7 +1024,7 @@ a.title:hover {
   display: flex;
   flex-wrap: nowrap;
   align-items: center;
-  gap: 4px;
+  gap: 0;
   flex: 0 0 auto;
   width: max-content;
   margin-left: auto;
@@ -1012,6 +1053,11 @@ a.title:hover {
   color: #fff;
 }
 
+.icon-btn.is-on {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.22);
+}
+
 .play {
   width: 44px;
   height: 44px;
@@ -1025,9 +1071,109 @@ a.title:hover {
   transform: scale(1.05);
 }
 
+.play:disabled {
+  opacity: 0.5;
+  transform: none;
+  box-shadow: none;
+}
+
 body.is-playing .play .ico-play,
 body:not(.is-playing) .play .ico-pause {
   display: none;
+}
+
+body.is-muted .ico-vol,
+body:not(.is-muted) .ico-muted {
+  display: none;
+}
+
+.vol {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+}
+
+.vol.is-open #btn-volume {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.vol-pop {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 10px);
+  z-index: 40;
+  width: 44px;
+  height: 132px;
+  margin-left: -22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.2) 0%,
+    rgba(255, 255, 255, 0.08) 46%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
+  border: 1px solid var(--glass-edge);
+  backdrop-filter: blur(42px) saturate(1.85);
+  -webkit-backdrop-filter: blur(42px) saturate(1.85);
+  box-shadow:
+    0 10px 40px rgba(0, 0, 0, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.vol-pop[hidden] {
+  display: none;
+}
+
+.vol-rail {
+  position: relative;
+  width: 28px;
+  height: 100px;
+  cursor: ns-resize;
+  touch-action: none;
+}
+
+.vol-rail::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  margin-left: -2px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.22);
+  pointer-events: none;
+}
+
+.vol-fill {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 4px;
+  height: var(--vol, 100%);
+  margin-left: -2px;
+  border-radius: 99px;
+  background: #fff;
+  pointer-events: none;
+}
+
+.vol-knob {
+  position: absolute;
+  left: 50%;
+  bottom: var(--vol, 100%);
+  width: 14px;
+  height: 14px;
+  margin: 0 0 -7px -7px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+  pointer-events: none;
 }
 
 :focus-visible {
@@ -1147,9 +1293,9 @@ body:not(.is-playing) .play .ico-pause {
   }
 
   .rooms {
-    gap: 0;
+    gap: clamp(10px, 5vw, 28px);
     max-width: none;
-    justify-content: space-between;
+    justify-content: center;
   }
 
   .rooms a {
@@ -1158,6 +1304,11 @@ body:not(.is-playing) .play .ico-pause {
     text-shadow:
       0 1px 2px rgba(0, 0, 0, 0.85),
       0 0 10px rgba(0, 0, 0, 0.4);
+  }
+
+  .social {
+    margin-top: 12px;
+    gap: 4px;
   }
 
   .vinyl,
@@ -1169,6 +1320,20 @@ body:not(.is-playing) .play .ico-pause {
   .player {
     padding: 10px 14px 10px 10px;
     gap: 12px;
+  }
+
+  .icon-btn {
+    width: 32px;
+    height: 32px;
+  }
+
+  .play {
+    width: 40px;
+    height: 40px;
+  }
+
+  .clock__date {
+    display: none;
   }
 }
 
@@ -1222,6 +1387,11 @@ body:not(.is-playing) .play .ico-pause {
   .eras {
     margin-top: 2px;
   }
+
+  .social {
+    margin-top: 8px;
+    gap: 4px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1250,7 +1420,7 @@ body:not(.is-playing) .play .ico-pause {
 
   .hero[data-scene="barberia"],
   .hero[data-scene="barberia-hoy"] {
-    background-position: 50% 52%;
+    background-position: 62% 50%;
   }
 
   .hero[data-scene="limpieza"],
@@ -1265,7 +1435,7 @@ body:not(.is-playing) .play .ico-pause {
 
   .hero[data-scene="malecon"],
   .hero[data-scene="malecon-hoy"] {
-    background-position: 48% 50%;
+    background-position: 47% 50%;
   }
 
   .hero[data-scene="colmado"] .hero__photo,
@@ -1280,7 +1450,7 @@ body:not(.is-playing) .play .ico-pause {
 
   .hero[data-scene="barberia"] .hero__photo,
   .hero[data-scene="barberia-hoy"] .hero__photo {
-    object-position: 50% 52%;
+    object-position: 62% 50%;
   }
 
   .hero[data-scene="limpieza"] .hero__photo,
@@ -1295,14 +1465,14 @@ body:not(.is-playing) .play .ico-pause {
 
   .hero[data-scene="malecon"] .hero__photo,
   .hero[data-scene="malecon-hoy"] .hero__photo {
-    object-position: 48% 50%;
+    object-position: 47% 50%;
   }
 }
 
 /* Last so later unscoped .hero-stack / .plate-img rules cannot
    collapse the phone bleed. Theme hex on html/body is what Safari
-   frosts into the top/bottom glow (Barbería de noche #8a1e12). */
-@media screen and (max-width: 650px) {
+   frosts into the top/bottom glow (Barbería de noche #030818). */
+@media screen and (max-width: 650px), screen and (max-height: 500px) and (pointer: coarse) {
   html,
   body {
     background-color: #000 !important;
@@ -1341,7 +1511,7 @@ body:not(.is-playing) .play .ico-pause {
     width: 100% !important;
     height: calc(100dvh + var(--safari-top-bleed) + var(--safari-bottom-bleed)) !important;
     object-fit: cover !important;
-    object-position: 50% 50% !important;
+    object-position: var(--plate-focus, 50% 50%) !important;
   }
 
   .hero,
@@ -1360,7 +1530,7 @@ body:not(.is-playing) .play .ico-pause {
 
   .hero__photo {
     object-fit: cover !important;
-    object-position: 50% 50% !important;
+    object-position: var(--plate-focus, 50% 50%) !important;
   }
 
   .hero__veil {
@@ -1377,4 +1547,37 @@ body:not(.is-playing) .play .ico-pause {
       transparent 100%
     ) !important;
   }
+}
+
+/* Focal crop for the plate stack. --plate-focus is set per scene by player.js
+   (phones crop the width hard, so the crop is centred on the subject rather
+   than the geometric middle). Declared last so it wins over the phone block. */
+.plate-img,
+.hero__photo {
+  object-position: var(--plate-focus, 50% 50%);
+}
+
+body.is-lost .center {
+  bottom: max(28px, var(--safe-b));
+  justify-content: center;
+  padding-bottom: 24px;
+}
+
+body.is-lost .lost-kicker {
+  margin: 12px 0 0;
+  max-width: 22rem;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.55);
+}
+
+body.is-lost .rooms {
+  margin-top: 22px;
+}
+
+body.is-lost .wordmark__pre {
+  font-size: 78px;
 }

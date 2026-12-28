@@ -3,51 +3,83 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=overlays-content">
-  <meta name="theme-color" content="#b8750c">
-  <meta name="theme-color" content="#b8750c" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#b8750c" media="(prefers-color-scheme: dark)">
-  <meta name="msapplication-TileColor" content="#b8750c">
-  <meta name="msapplication-navbutton-color" content="#b8750c">
+  <meta name="theme-color" content="#0798c4">
+  <meta name="theme-color" content="#0798c4" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0798c4" media="(prefers-color-scheme: dark)">
+  <meta name="msapplication-TileColor" content="#0798c4">
+  <meta name="msapplication-navbutton-color" content="#0798c4">
   <meta name="color-scheme" content="light">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Sopita">
-  <meta name="description" content="En el colmado. En el secador. En la barbería.">
-  <meta property="og:title" content="Sopita">
-  <meta property="og:description" content="En el colmado. En el secador. En la barbería.">
+  <meta name="description" content="Una parada de nostalgia: letras, música y cuentos. ¿Dónde te vas a sentar hoy? En el campo en Orocovis, el colmado, el secador, la barbería o el Malecón.">
+  <link rel="canonical" href="https://sopita.gg/">
+  <meta property="og:site_name" content="Sopita">
+  <meta property="og:title" content="Sopita, una parada de nostalgia">
+  <meta property="og:description" content="Una parada de nostalgia: letras, música y cuentos. ¿Dónde te vas a sentar hoy? En el campo en Orocovis, el colmado, el secador, la barbería o el Malecón.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/sopita-og-1200x630.png?v=33">
+  <meta property="og:locale" content="es_DO">
+  <meta property="og:url" content="https://sopita.gg/">
+  <meta property="og:image" content="https://sopita.gg/assets/sopita-og-1200x630.jpg?v=35">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:type" content="image/png">
-  <link rel="image_src" href="assets/sopita-og-1200x630.png?v=33">
+  <meta property="og:image:type" content="image/jpeg">
+  <link rel="image_src" href="https://sopita.gg/assets/sopita-og-1200x630.jpg?v=35">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Sopita">
-  <meta name="twitter:description" content="En el colmado. En el secador. En la barbería.">
-  <meta name="twitter:image" content="assets/sopita-og-1200x630.png?v=33">
-  <title>Sopita Colmado</title>
+  <meta name="twitter:title" content="Sopita, una parada de nostalgia">
+  <meta name="twitter:description" content="Una parada de nostalgia: letras, música y cuentos. ¿Dónde te vas a sentar hoy? En el campo en Orocovis, el colmado, el secador, la barbería o el Malecón.">
+  <meta name="twitter:image" content="https://sopita.gg/assets/sopita-og-1200x630.jpg?v=35">
+  <title>Sopita, una parada de nostalgia</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "Sopita",
+        "url": "https://sopita.gg/",
+        "inLanguage": "es",
+        "description": "Una parada de nostalgia: letras, música y cuentos. ¿Dónde te vas a sentar hoy? En el campo en Orocovis, el colmado, el secador, la barbería o el Malecón."
+      },
+      {
+        "@type": "RadioStation",
+        "name": "Sopita",
+        "url": "https://sopita.gg/",
+        "inLanguage": "es",
+        "areaServed": ["DO", "PR", "US"],
+        "genre": ["Merengue", "Salsa", "Bachata", "Bolero"]
+      }
+    ]
+  }
+  </script>
   <script>
     if (location.hostname === "127.0.0.1") {
       location.replace("http://localhost:" + (location.port || "80") + location.pathname + location.search + location.hash);
     }
     (function () {
+      var lite = /Tesla/i.test(navigator.userAgent) || /(?:\?|&)lite=1(?:&|$)/.test(location.search);
+      window.__SOPITA_LITE = lite;
+      if (lite) document.documentElement.dataset.lite = "1";
       var THEMES = {
-        colmado: { ayer: "#b8750c", hoy: "#2a1e06" },
-        secador: { ayer: "#ae4e2a", hoy: "#12122a" },
-        barberia: { ayer: "#c42818", hoy: "#8a1e12" },
-        limpieza: { ayer: "#0a7382", hoy: "#1a3a40" },
-        galeria: { ayer: "#1f7045", hoy: "#1e4e5a" },
-        malecon: { ayer: "#0e5f96", hoy: "#061e42" },
-        campo: { ayer: "#6b4f2a", hoy: "#24180c" }
+        campo: { ayer: "#6b4f2a", hoy: "#24180c" },
+        orocovis: { ayer: "#6b4f2a", hoy: "#24180c" },
+        abuela: { ayer: "#6b4f2a", hoy: "#24180c" },
+        tierra: { ayer: "#6b4f2a", hoy: "#24180c" },
+        raices: { ayer: "#6b4f2a", hoy: "#24180c" },
+        colmado: { ayer: "#0798c4", hoy: "#0f295b" },
+        secador: { ayer: "#bf471a", hoy: "#092d4a" },
+        barberia: { ayer: "#0553bd", hoy: "#030818" },
+        malecon: { ayer: "#0861ae", hoy: "#0b1b34" }
       };
-      var ALIAS = { salon: "secador", rolos: "secador", esquina: "colmado", silla: "barberia", deluxe: "barberia", "salon-deluxe": "barberia", vitilla: "colmado", marquesina: "limpieza", cibao: "galeria", raices: "campo", tierra: "campo", pueblo: "campo", orocovis: "campo", abuela: "campo" };
-      var id = (location.hash || "#colmado").replace(/^#/, "").split(/[/?]/)[0];
+      var ALIAS = { alma: "malecon", m1: "colmado", m2: "secador", salon: "secador", rolos: "secador", esquina: "colmado", silla: "barberia", deluxe: "barberia", "salon-deluxe": "barberia", vitilla: "colmado", limpieza: "colmado", marquesina: "colmado", galeria: "colmado", cibao: "colmado", orocovis: "campo", finca: "campo", abuelos: "campo", abuela: "campo", pueblo: "campo", mitierra: "campo", tierra: "campo", raizes: "campo", raices: "campo" };
+      var path = (location.pathname || "/").replace(/^\/+|\/+$/g, "").split("/")[0];
+      var id = path || (location.hash || "#colmado").replace(/^#/, "").split(/[/?]/)[0];
       if (ALIAS[id]) id = ALIAS[id];
       var era = /(?:\?|&)hoy=1(?:&|$)/.test(location.search) ? "hoy" : "ayer";
       var room = THEMES[id] || THEMES.colmado;
       var color = room[era];
-      var phone = window.matchMedia && window.matchMedia("(max-width: 650px)").matches;
+      var phone = window.matchMedia && window.matchMedia("(max-width: 650px), (max-height: 500px) and (pointer: coarse)").matches;
       var rootFill = phone ? "#000000" : color;
       document.documentElement.style.setProperty("--theme", color);
       document.documentElement.style.colorScheme = era === "hoy" ? "dark" : "light";
@@ -65,22 +97,51 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png?v=33">
   <link rel="icon" type="image/png" sizes="48x48" href="assets/icons/favicon-48.png?v=33">
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=33" sizes="180x180">
-  <link rel="manifest" href="site.webmanifest?v=35">
-  <link rel="preload" as="image" href="assets/colmado.jpg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="manifest" href="site.webmanifest?v=36">
   <link rel="preconnect" href="https://i.ytimg.com">
   <link rel="preconnect" href="https://www.youtube.com">
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=145">
-</head>
+  <script>
+    (function () {
+      if (window.__SOPITA_LITE) {
+        var t = window.__SOPITA_THEME || {};
+        var file = t.id === "secador" ? "salon" : t.id === "campo" ? "orocovis" : t.id === "barberia" ? "barberia" : t.id === "malecon" ? "malecon" : "colmado";
+        if (t.era === "hoy") file += "-hoy";
+        var pre = document.createElement("link");
+        pre.rel = "preload";
+        pre.as = "image";
+        pre.href = "assets/lite/" + file + ".jpg?v=" + (t.id === "barberia" ? 2 : 1);
+        document.head.appendChild(pre);
+        return;
+      }
+      var fontPre = document.createElement("link");
+      fontPre.rel = "preconnect";
+      fontPre.href = "https://fonts.googleapis.com";
+      document.head.appendChild(fontPre);
+      var fontG = document.createElement("link");
+      fontG.rel = "preconnect";
+      fontG.href = "https://fonts.gstatic.com";
+      fontG.crossOrigin = "anonymous";
+      document.head.appendChild(fontG);
+      var fonts = document.createElement("link");
+      fonts.rel = "stylesheet";
+      fonts.href = "https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Figtree:wght@400;500;600&display=swap";
+      document.head.appendChild(fonts);
+      var img = document.createElement("link");
+      img.rel = "preload";
+      img.as = "image";
+      img.href = "assets/colmado.jpg";
+      document.head.appendChild(img);
+    })();
+  </script>
+  <link rel="stylesheet" href="css/styles.css?v=189">
+<meta name="p:domain_verify" content="86441aa92a11c0e504f4189ab8e2ee76"/></head>
 <body data-room="colmado" data-era="ayer">
   <div id="theme-probe" aria-hidden="true"></div>
   <div id="safari-shell" class="safari-shell" aria-hidden="true">
     <div class="hero-stack">
-      <img id="plate-img" class="plate-img" src="assets/colmado.jpg?v=74" alt="" aria-hidden="true">
+      <img id="plate-img" class="plate-img" src="assets/colmado.jpg?v=75" alt="" aria-hidden="true">
       <div class="hero is-on" id="hero-a" data-scene="colmado">
-        <img class="hero__photo" src="assets/colmado.jpg?v=74" alt="" aria-hidden="true">
+        <img class="hero__photo" src="assets/colmado.jpg?v=75" alt="" aria-hidden="true">
       </div>
       <div class="hero" id="hero-b">
         <img class="hero__photo" alt="" aria-hidden="true">
@@ -90,11 +151,28 @@
   </div>
   <script>
     (function () {
+      if (!window.__SOPITA_LITE) return;
+      var t = window.__SOPITA_THEME || {};
+      var file = t.id === "secador" ? "salon" : t.id === "campo" ? "orocovis" : t.id === "barberia" ? "barberia" : t.id === "malecon" ? "malecon" : "colmado";
+      if (t.era === "hoy") file += "-hoy";
+      var lite = "assets/lite/" + file + ".jpg?v=" + (t.id === "barberia" ? 2 : 1);
+      var plate = document.getElementById("plate-img");
+      if (plate) plate.remove();
+      var photo = document.querySelector("#hero-a .hero__photo");
+      if (photo) photo.src = lite;
+      var b = document.getElementById("hero-b");
+      if (b) b.remove();
+      var idle = document.getElementById("yt-player-b");
+      if (idle) idle.remove();
+    })();
+  </script>
+  <script>
+    (function () {
       var t = window.__SOPITA_THEME;
       if (!t) return;
       document.body.dataset.room = t.id;
       document.body.dataset.era = t.era;
-      var phone = window.matchMedia && window.matchMedia("(max-width: 650px)").matches;
+      var phone = window.matchMedia && window.matchMedia("(max-width: 650px), (max-height: 500px) and (pointer: coarse)").matches;
       document.body.style.backgroundColor = phone ? "#000" : t.color;
       document.documentElement.style.backgroundColor = phone ? "#000" : t.color;
       var probe = document.getElementById("theme-probe");
@@ -131,7 +209,7 @@
         </svg>
       </span>
     </a>
-    <a class="pill pill--icon" href="https://x.com/JavyDiaz" target="_blank" rel="noopener noreferrer" aria-label="Javy on X">
+    <a class="pill pill--icon" href="https://x.com/JavyDiaz" target="_blank" rel="noopener noreferrer" aria-label="Javy en X">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="white" aria-hidden="true">
         <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.725-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77z"/>
       </svg>
@@ -140,23 +218,60 @@
 
   <main class="center">
     <h1 class="wordmark" id="wordmark" aria-label="En el colmado">
+      <span class="sr-only" id="wordmark-text">En el colmado</span>
       <svg viewBox="0 0 1000 250" aria-hidden="true" fill="white">
         <text class="wordmark__pre" x="500" y="78" text-anchor="middle" fill="white">En el</text>
         <text class="wordmark__name" x="500" y="228" text-anchor="middle" fill="white">colmado</text>
       </svg>
     </h1>
     <nav class="rooms" aria-label="Salas">
-      <a href="#colmado" data-room="colmado" class="is-on">Colmado</a>
-      <a href="#secador" data-room="secador">Secador</a>
-      <a href="#barberia" data-room="barberia">Barbería</a>
-      <a href="#limpieza" data-room="limpieza">Limpieza</a>
-      <a href="#galeria" data-room="galeria">Galería</a>
-      <a href="#malecon" data-room="malecon">Malecón</a>
-      <a href="#campo" data-room="campo">Campo</a>
+      <a href="/campo" data-room="campo">Campo</a>
+      <a href="/colmado" data-room="colmado" class="is-on">Colmado</a>
+      <a href="/secador" data-room="secador">Secador</a>
+      <a href="/barberia" data-room="barberia">Barbería</a>
+      <a href="/malecon" data-room="malecon">Malecón</a>
     </nav>
     <nav class="eras" aria-label="Luz">
       <a href="./" data-era="ayer" class="is-on">De día</a>
       <a href="./?hoy=1" data-era="hoy">De noche</a>
+    </nav>
+    <nav class="social" aria-label="Sopita en redes">
+      <a class="pill pill--icon" href="https://x.com/JuegaSopita" target="_blank" rel="noopener noreferrer" aria-label="Sopita en X">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="white" aria-hidden="true">
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.725-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117L17.083 19.77z"/>
+        </svg>
+      </a>
+      <a class="pill pill--icon" href="https://instagram.com/juegasopita" target="_blank" rel="noopener noreferrer" aria-label="Sopita en Instagram">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="white" aria-hidden="true">
+          <path d="M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4zm0 2a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H7zm5 2.75A4.25 4.25 0 1 1 7.75 12 4.25 4.25 0 0 1 12 7.75zm0 2A2.25 2.25 0 1 0 14.25 12 2.25 2.25 0 0 0 12 9.75zM17.25 6.5a1 1 0 1 1-1 1 1 1 0 0 1 1-1z"/>
+        </svg>
+      </a>
+      <a class="pill pill--icon" href="https://www.threads.com/@juegasopita" target="_blank" rel="noopener noreferrer" aria-label="Sopita en Threads">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="white" aria-hidden="true">
+          <path d="M16.3 11.3c-.2-2.3-1.6-3.6-3.8-3.6-1.5 0-2.7.6-3.4 1.8l1.5.9c.4-.7 1.1-1.1 1.9-1.1 1.1 0 1.8.6 2 1.8-1.8-.3-3.5.1-4.6 1.1-.8.7-1.2 1.6-1.1 2.6.2 1.8 1.8 2.9 3.7 2.8 1.5-.1 2.6-.8 3.3-2 .5.8 1.3 1.4 2.4 1.7l.5-1.6c-.9-.3-1.5-.9-1.8-1.8.5-.4.8-1 .9-1.6zm-3.6 3.3c-1 0-1.7-.5-1.8-1.3 0-.4.2-.8.5-1.1.6-.5 1.6-.7 2.8-.5.1.4.1.8 0 1.2-.3 1.1-1 1.7-1.5 1.7z"/>
+          <path d="M12 2.2C6.6 2.2 2.2 6.6 2.2 12S6.6 21.8 12 21.8 21.8 17.4 21.8 12 17.4 2.2 12 2.2zm0 17.6c-4.3 0-7.8-3.5-7.8-7.8S7.7 4.2 12 4.2s7.8 3.5 7.8 7.8-3.5 7.8-7.8 7.8z"/>
+        </svg>
+      </a>
+      <a class="pill pill--icon" href="https://www.tiktok.com/@juegasopita" target="_blank" rel="noopener noreferrer" aria-label="Sopita en TikTok">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="white" aria-hidden="true">
+          <path d="M14.5 3h2.1c.2 1.6 1.1 3 2.5 3.8 1 .6 2.1.9 3.2.9v2.2c-1.5 0-3-.4-4.3-1.2v6.6c0 3.4-2.7 6.2-6.2 6.2S5.6 18.7 5.6 15.3 8.3 9.1 11.8 9.1c.3 0 .6 0 .9.1v2.3c-.3-.1-.6-.1-.9-.1-2.2 0-3.9 1.8-3.9 3.9s1.8 3.9 3.9 3.9 3.9-1.8 3.9-3.9V3z"/>
+        </svg>
+      </a>
+      <a class="pill pill--icon" href="https://www.youtube.com/@juegasopita" target="_blank" rel="noopener noreferrer" aria-label="Sopita en YouTube">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="white" aria-hidden="true">
+          <path d="M23 12.2s0-3.2-.4-4.6c-.2-.9-.9-1.6-1.8-1.8C18.4 5.4 12 5.4 12 5.4s-6.4 0-8.8.4c-.9.2-1.6.9-1.8 1.8C1 9 1 12.2 1 12.2s0 3.2.4 4.6c.2.9.9 1.6 1.8 1.8 2.4.4 8.8.4 8.8.4s6.4 0 8.8-.4c.9-.2 1.6-.9 1.8-1.8.4-1.4.4-4.6.4-4.6zM9.8 15.5v-6.6l6.2 3.3-6.2 3.3z"/>
+        </svg>
+      </a>
+      <a class="pill pill--icon" href="https://bsky.app/profile/juegasopita.bsky.social" target="_blank" rel="noopener noreferrer" aria-label="Sopita en Bluesky">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="white" aria-hidden="true">
+          <path d="M12 10.8C10.8 8.4 7.6 4.2 4.6 2.2 2.8 1 1.2 1.6 1.2 3.7c0 .5.3 4.1.4 4.7.6 3.3 2.8 4.3 4.9 3.9-3.3.6-6.2 2.3-2.4 8.1 2.7 4.1 5.4 1.2 6.9-1.5.4-.7.7-1.4.9-2 .2.6.5 1.3.9 2 1.5 2.7 4.2 5.6 6.9 1.5 3.8-5.8.9-7.5-2.4-8.1 2.1.4 4.3-.6 4.9-3.9.1-.6.4-4.2.4-4.7 0-2.1-1.6-2.7-3.4-1.5C16.4 4.2 13.2 8.4 12 10.8z"/>
+        </svg>
+      </a>
+      <a class="pill pill--icon" href="https://www.pinterest.com/juegasopita" target="_blank" rel="noopener noreferrer" aria-label="Sopita en Pinterest">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="white" aria-hidden="true">
+          <path d="M12 2C6.5 2 2 6.5 2 12c0 4.2 2.6 7.8 6.3 9.3-.1-.8-.2-2 0-2.9.2-.8 1.3-5.4 1.3-5.4s-.3-.7-.3-1.6c0-1.5.9-2.6 2-2.6.9 0 1.4.7 1.4 1.5 0 .9-.6 2.3-.9 3.6-.3 1.1.5 1.9 1.6 1.9 1.9 0 3.2-2.4 3.2-5.3 0-2.2-1.5-3.8-4.2-3.8-3.1 0-5 2.3-5 4.8 0 .9.3 1.5.7 2 .1.1.1.2.1.3l-.3 1c0 .2-.2.2-.3.1-1.2-.5-1.8-1.9-1.8-3.4 0-2.5 2.1-5.5 6.3-5.5 3.4 0 5.6 2.4 5.6 5.1 0 3.5-1.9 6.1-4.8 6.1-1 0-1.9-.5-2.2-1.1l-.6 2.3c-.2.8-.8 1.8-1.2 2.4 1 .3 2 .4 3.1.4 5.5 0 10-4.5 10-10S17.5 2 12 2z"/>
+        </svg>
+      </a>
     </nav>
   </main>
 
@@ -175,6 +290,9 @@
         </div>
       </div>
       <div class="controls">
+        <button type="button" id="btn-shuffle" class="icon-btn" aria-label="Aleatorio" aria-pressed="false" title="Aleatorio">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10.59 9.17 5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z"/></svg>
+        </button>
         <button type="button" id="btn-prev" class="icon-btn" aria-label="Anterior">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
         </button>
@@ -185,21 +303,42 @@
         <button type="button" id="btn-next" class="icon-btn" aria-label="Siguiente">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16 6h2v12h-2zm-2 6L5.5 6v12z"/></svg>
         </button>
+        <button type="button" id="btn-restart" class="icon-btn" aria-label="Desde el principio" title="Desde el principio">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/></svg>
+        </button>
+        <div class="vol" id="vol">
+          <button type="button" id="btn-volume" class="icon-btn" aria-label="Volumen" aria-expanded="false" aria-controls="vol-rail" title="Volumen">
+            <svg class="ico-vol" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 10v4h4l5 5V5L7 10H3zm13.5 2c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+            <svg class="ico-muted" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3 3 4.27 7.73 9H3v4h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4 9.91 6.09 12 8.18V4z"/></svg>
+          </button>
+          <div class="vol-pop" id="vol-pop" hidden>
+            <div class="vol-rail" id="vol-rail" role="slider" tabindex="0" aria-label="Volumen" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" aria-orientation="vertical">
+              <span class="vol-fill" aria-hidden="true"></span>
+              <span class="vol-knob" aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
     <p class="sr-only" id="status" aria-live="polite"></p>
   </footer>
 
-  <aside id="dbg" class="dbg" hidden>
+  <section class="sr-only" id="about">
+    <h2>Sopita</h2>
+    <p>Sopita es una parada pa' quedarse un rato. Escoge un sitio: el campo en Orocovis, el colmado, el secador, la barbería o el Malecón. De noche cambia la lista y entra lo nuevo. Las listas las armamos nosotros, canción por canción, con los videos oficiales de YouTube. Aquí suena lo que se oía en la casa y en la esquina.</p>
+    <p><a href="/campo">En el campo</a>. <a href="/colmado">En el colmado</a>. <a href="/secador">En el secador</a>. <a href="/barberia">En la barbería</a>. <a href="/malecon">En el Malecón</a>.</p>
+  </section>
+
+  <aside id="dbg" class="dbg" hidden aria-hidden="true">
     <header class="dbg__bar">
-      <span>radio</span>
-      <button type="button" id="dbg-close" class="dbg__x" aria-label="Cerrar debug">×</button>
+      <span>parada · tap copia</span>
+      <button type="button" id="dbg-close" class="dbg__x" aria-label="Cerrar">×</button>
     </header>
     <pre id="dbg-body" class="dbg__body"></pre>
   </aside>
 
   <noscript>
-    <p class="noscript">Hace falta JavaScript para oír la radio.</p>
+    <p class="noscript">Prende JavaScript pa' que suene la música.</p>
   </noscript>
 
   <script>
@@ -216,6 +355,15 @@
       setTimeout(pin, 800);
     })();
   </script>
-  <script src="js/player.js?v=116" defer></script>
+  <script src="js/analytics.js?v=1" defer></script>
+  <script src="js/player.js?v=190" defer></script>
+  <script>
+    if (!window.__SOPITA_LITE) {
+      var s = document.createElement("script");
+      s.src = "js/parallax.js?v=16";
+      s.defer = true;
+      document.body.appendChild(s);
+    }
+  </script>
 </body>
 </html>
